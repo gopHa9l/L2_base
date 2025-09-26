@@ -1,0 +1,15 @@
+function longest(arr, n) {
+let lens = [];
+  for(let i = 0; i<arr.length; i++) lens.push({str: arr[i], len: arr[i].length, index: i});
+  
+  for(let i = 0; i < lens.length - 1; i++){
+    for(let j = i + 1; j < lens.length; j++){
+      if(lens[j].len > lens[i].len || (lens[j].len === lens[i].len && lens[j].index < lens[i].index)){
+        let str = lens[i];
+        lens[i] = lens[j];
+        lens[j] = str;
+      }
+    }
+  }
+  return lens[n-1].str;
+}
