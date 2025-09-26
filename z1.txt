@@ -1,0 +1,19 @@
+function hasTwoCubeSums(n) {
+	let max = Math.cbrt(n);
+  let para = [];
+  for(let i = 1; i<max;i++){
+    for(let j = i+1; j<max;j++){
+      let summa = Math.pow(i,3)+Math.pow(j,3);
+      if(summa==n) para.push([i,j]);
+    }
+  }
+  for(let i=0;i<para.length;i++){
+    for(let j =i+1;j<para.length;j++){
+      let [a,b] = para[i];
+      let [c,d] = para[j];
+      let itog = new Set([a,b,c,d]);
+      if(itog.size==4) return true;
+    }
+  }
+  return false;
+}
