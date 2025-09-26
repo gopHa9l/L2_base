@@ -1,0 +1,15 @@
+function ipv4Parser(ip, mask){
+  let networkArr = [];
+  let hostArr = [];
+  let ipArr = ip.split('.');
+  let maskArr = mask.split('.');
+  for(let i = 0; i<4;i++){
+    let IP = parseInt(ipArr[i],10);
+    let MASK = parseInt(maskArr[i],10);
+    let NETWORK = IP&MASK;
+    let HOST = IP^NETWORK;
+    networkArr.push(NETWORK);
+    hostArr.push(HOST);
+  }
+  return [networkArr.join('.'),hostArr.join('.')];
+}
