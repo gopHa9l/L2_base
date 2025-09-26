@@ -1,0 +1,9 @@
+function bingo(ticket, win){
+ let bingos = 0;
+  for(let[str,num] of ticket){
+    if([...str].some(char => char.charCodeAt(0)===num)){
+      bingos++;
+    }
+  }
+  return bingos>=win ? 'Winner!' : 'Loser!';
+}
