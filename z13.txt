@@ -1,0 +1,7 @@
+function hexStringToRGB(hexString) {
+  let Hex = hexString.replace('#','').toUpperCase();
+  let red = parseInt(Hex.slice(0,2),16);
+  let green = parseInt(Hex.slice(2,4),16);
+  let blue = parseInt(Hex.slice(4,6),16);
+  return {r: red, g: green, b: blue}
+}
